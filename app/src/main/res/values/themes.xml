@@ -1,0 +1,7 @@
+<resources>
+    <!-- Tema base de la ventana; los colores de la UI vienen de Compose (ui/theme). Sin modo oscuro en v1. -->
+    <style name="Theme.PickadeliTracking" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorAccent">@color/accent_dark</item>
+    </style>
+</resources>

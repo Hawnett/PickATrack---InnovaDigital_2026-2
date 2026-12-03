@@ -1,0 +1,194 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "ec9dc271159106be487e22eadb4d18a5",
+    "entities": [
+      {
+        "tableName": "lots",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `code` TEXT NOT NULL, `lotNumber` TEXT NOT NULL, `plannedQty` INTEGER NOT NULL, `producedQty` INTEGER NOT NULL, `inputUsed` REAL, `closeDate` INTEGER NOT NULL, `closeTime` INTEGER NOT NULL, `reason` TEXT NOT NULL, `notes` TEXT NOT NULL, `shippedQty` INTEGER, `shipDate` INTEGER, `shipTime` INTEGER, `shipReason` TEXT, `shipNotes` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lotNumber",
+            "columnName": "lotNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "plannedQty",
+            "columnName": "plannedQty",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "producedQty",
+            "columnName": "producedQty",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inputUsed",
+            "columnName": "inputUsed",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "closeDate",
+            "columnName": "closeDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "closeTime",
+            "columnName": "closeTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shippedQty",
+            "columnName": "shippedQty",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "shipDate",
+            "columnName": "shipDate",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "shipTime",
+            "columnName": "shipTime",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "shipReason",
+            "columnName": "shipReason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "shipNotes",
+            "columnName": "shipNotes",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lots_closeDate",
+            "unique": false,
+            "columnNames": [
+              "closeDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lots_closeDate` ON `${TABLE_NAME}` (`closeDate`)"
+          },
+          {
+            "name": "index_lots_code",
+            "unique": false,
+            "columnNames": [
+              "code"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lots_code` ON `${TABLE_NAME}` (`code`)"
+          }
+        ]
+      },
+      {
+        "tableName": "stock_counts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `code` TEXT NOT NULL, `countDate` INTEGER NOT NULL, `countTime` INTEGER NOT NULL, `countedQty` INTEGER NOT NULL, `systemQty` INTEGER NOT NULL, `notes` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countDate",
+            "columnName": "countDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countTime",
+            "columnName": "countTime",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countedQty",
+            "columnName": "countedQty",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "systemQty",
+            "columnName": "systemQty",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_stock_counts_countDate",
+            "unique": false,
+            "columnNames": [
+              "countDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stock_counts_countDate` ON `${TABLE_NAME}` (`countDate`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ec9dc271159106be487e22eadb4d18a5')"
+    ]
+  }
+}
