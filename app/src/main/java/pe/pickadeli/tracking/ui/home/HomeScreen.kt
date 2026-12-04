@@ -140,7 +140,7 @@ fun HomeScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Captura única", fontWeight = FontWeight.SemiBold) },
+                title = { Text("PickATrack", fontWeight = FontWeight.SemiBold) },
                 actions = {
                     if (hasDemoTools) {
                         Box {
